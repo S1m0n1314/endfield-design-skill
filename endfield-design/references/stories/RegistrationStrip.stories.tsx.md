@@ -1,0 +1,62 @@
+# 母题/RegistrationStrip 注册色条
+
+[固定源码](https://github.com/icaruszezen/endfield-ui/blob/68c81171caa644ed73e98cb1d13c78439930c1f6/apps/docs/stories/RegistrationStrip.stories.tsx) · MIT © 2026 球球
+
+```tsx
+import { BracketTitle, RegistrationStrip } from "@endfield-ui/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+const meta = {
+  title: "母题/RegistrationStrip 注册色条",
+  component: RegistrationStrip,
+  args: { orientation: "horizontal", rule: false },
+  argTypes: {
+    orientation: {
+      control: "inline-radio",
+      options: ["horizontal", "vertical"],
+    },
+  },
+} satisfies Meta<typeof RegistrationStrip>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const Orientations: Story = {
+  name: "横条与竖条",
+  render: () => (
+    <div className="flex items-center gap-10">
+      <RegistrationStrip />
+      <RegistrationStrip orientation="vertical" />
+    </div>
+  ),
+};
+
+export const UnderName: Story = {
+  name: "名称下方的分隔线",
+  render: () => (
+    <div className="max-w-md">
+      <BracketTitle className="text-3xl">北区仓储站</BracketTitle>
+      <RegistrationStrip rule className="mt-3" />
+      <p className="mt-3 text-sm text-ink-secondary">
+        色条是签名：小、少、固定位置。一个版块最多一处。
+      </p>
+    </div>
+  ),
+};
+
+export const BesideLabels: Story = {
+  name: "标签组的末尾",
+  render: () => (
+    <div className="flex items-center gap-3">
+      <div className="font-latin text-xs leading-tight text-ink-secondary uppercase">
+        <p>Endfield-UI</p>
+        <p>Section 03 of 05</p>
+      </div>
+      <RegistrationStrip orientation="vertical" />
+    </div>
+  ),
+};
+
+```

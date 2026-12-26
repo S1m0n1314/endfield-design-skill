@@ -1,0 +1,4 @@
+interface:
+  display_name: "终末地设计系统 2.0"
+  short_description: "解答终末地配色与设计问题，设计和审查界面、演示、文档及科研图表"
+  default_prompt: "用 $endfield-design 分析目标媒介，给出有依据的配色和版式并检查可读性。"

@@ -1,0 +1,41 @@
+# 按需查找上游完整专题
+按标题搜索，先读相关章节和紧邻的限定条件。上游行文中的“实测”由原作者报告。引用时注明对应载体。原仓库外部依赖链接可能需要联网。
+- [按钮](design/components/button.md) · 用途 / 变体 / 规格 / 状态 / 悬停动效 / 图标按钮 / 按钮组
+- [卡片](design/components/card.md) · 用途 / 先问：需要卡片吗 / 面板 / 折叠面板 / 滚动区 / 媒体卡 / 媒体轮播
+- [数据展示](design/components/data-display.md) · 用途 / 标签与徽章 / 数据行带 / 统计块 / 头像 / 表格 / 时间线
+- [反馈](design/components/feedback.md) · 用途 / 实现状态 / 进度 / 提示条 / 轻提示 / 加载 / 空状态
+- [表单](design/components/form.md) · 用途 / 实现状态 / 设计思路 / 输入框 / 验证码输入 / 下拉选择 / 组合框
+- [导航](design/components/navigation.md) · 用途 / 侧轨 / 顶栏 / 页签 / 分页 / 面包屑 / 页头
+- [浮层](design/components/overlay.md) · 用途 / 实现状态 / 共同规则 / 弹窗 / 抽屉 / 下拉菜单 / 右键菜单
+- [组件规范](design/components/README.md) · 怎么读 / 通用约定 / 组件清单与建议顺序 / 不做什么 / 参照
+- [括号与标记](design/elements/brackets-and-markers.md) · 方括号标题 / 角括号选中 / 取景角 / 标记词汇 / 宜 / 忌 / 来源
+- [切角与斜楔](design/elements/corner-and-wedge.md) · 在哪里出现 / 规格 / 什么时候用 / 实现 / 宜 / 忌 / 来源
+- [镂空字与微文字](design/elements/ghost-and-micro-text.md) · 巨字 / 微文字 / 两者的关系 / 宜 / 忌 / 来源
+- [网格、等高线、点阵](design/elements/grid-contour-dots.md) · 实现状态 / 点阵 / 工程网格 / 等高线 / 共同规则 / 宜 / 忌 / 来源
+- [测绘叠层](design/elements/hud-overlays.md) · 先说边界 / 刻度圆环 / 刻度尺 / 取景角与准星 / 坐标读数 / 滚动提示 / 录制指示
+- [分节标题](design/elements/section-title.md) · A 标准分节标题 / B 色带标题 / C 竖排侧签 / 怎么选 / 宜 / 忌 / 来源
+- [斜纹与色条](design/elements/stripes-and-strips.md) · 斜纹 / 警示条纹 / 注册色条 / 条码纹 / 宜 / 忌 / 来源
+- [色彩](design/foundations/color.md) · 定位与原则 / 中性色阶 / 信号黄 / 角色色 / 亮色与暗色 / 对比度 / 高对比模式
+- [图标](design/foundations/iconography.md) · 定位与原则 / 网格与画法 / 线性与实心的分工 / 状态 / 无障碍 / 实现要点 / 宜 / 忌
+- [图像](design/foundations/imagery.md) · 定位与原则 / 四种处理方式 / 图像与界面的关系 / 媒体缩略图 / 截图与图解 / 占位图 / 宜 / 忌
+- [布局与空间](design/foundations/layout.md) · 定位与原则 / 偏心构图 / 官网的页面骨架 / 游戏界面的分区 / 尺寸体系 / 栅格 / 断点
+- [动效](design/foundations/motion.md) · 定位与原则 / 时长与缓动 / 交互反馈的套路 / 补的几条约定 / 标志性动画 / 滚动 / 减少动态效果
+- [形状](design/foundations/shape.md) · 定位与原则 / 四类形状 / 圆角 / 切角 / 线 / 阴影 / 选中与强调的形状语言
+- [纹理与装饰](design/foundations/texture.md) · 定位与原则 / 纹理清单 / 强度 / 预算 / 人的痕迹 / 实现要点 / 自检
+- [字体](design/foundations/typography.md) · 定位与原则 / 四种字体角色 / 字阶 / 中英搭配 / 数字 / 响应式 / 用法
+- [确认提示](design/game/confirmation-alerts.md) · BannerAlert / FullWidthAlert / 操作与焦点 / 本地图片
+- [动画弹窗与圆角下拉](design/game/dialog-and-select.md) · AnimatedDialog / RoundedSelect
+- [物品卡片与复合图标](design/game/item-cards.md) · ItemCard / ItemIcon 与图层 / 图片与链接适配 / 主题与资源
+- [物品详情卡与悬浮预览](design/game/item-hover-cards.md) · 静态详情卡 / 单个元素的悬浮预览 / 一组卡片的委托监听 / 渲染适配 / 本地资源与来源
+- [Game 实机风格](design/game/README.md) · 引入 / 控件 / 风险与处理
+- [圆角控件](design/game/rounded-controls.md) · RoundedButton / RoundedIconButton / RoundedToggle / RoundedSwitch
+- [官网开屏页](design/game/splash-screen.md) · 它填了什么 / 和官网不一样的地方 / 属性 / 换掉或关掉图片 / 来源
+- [设计总纲](design/overview.md) · 一句话定位 / 三个载体，三种气质 / 六条核心原则 / 常见误区 / 文档地图 / 怎么读这些文档 / 边界
+- [云游戏页实测数据](design/references/measurements-cloud.md) · 1. 尺寸基准 / 2. 字体 / 3. 颜色 / 4. 圆角 / 5. 阴影与背景模糊 / 6. 纹理与装饰 / 7. 动效
+- [官网实测数据](design/references/measurements.md) · 1. 尺寸基准 / 2. 字体 / 3. 颜色 / 4. 圆角 / 5. 阴影 / 6. 斜纹 / 7. 动效
+- [官方来源索引](design/references/official-sources.md) · 来源等级 / 已核对的入口 / 官网各版块 / 云游戏页各视图 / 其他官方渠道 / 观察游戏界面的建议方法
+- [开源项目调研](design/references/open-source-projects.md) · 设计方法与规范类 / 组件库与主题实现类 / 素材与工具类 / 各项目的取值对照 / 从这些项目里学到的三件事
+- [云游戏页](design/surfaces/cloud.md) · 气质 / 骨架 / 视图 / 几样母题 / 页脚 / 账号 SDK 弹窗 / 和规范不一致的地方
+- [游戏界面](design/surfaces/game-ui.md) · 和官网的区别 / 界面家族 / 颜色角色 / 形状语义 / 系统外壳 / 状态 / 用组件库做游戏风格的界面
+- [宣传物料](design/surfaces/promotional.md) · 和界面的区别 / 主题接管 / 主视觉 / 版本日历 / 编辑体裁 / 人的痕迹 / 纹理与图形
+- [官网](design/surfaces/website.md) · 气质 / 骨架 / 版块 / 版块之间 / 子页面与弹窗 / 加载页 / 可以学什么，不必学什么

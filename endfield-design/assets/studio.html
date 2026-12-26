@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>色彩工作台 · 终末地设计 2.0</title>
+<link rel="stylesheet" href="endfield.css"><style>
+body{margin:0}*{box-sizing:border-box}main{padding:clamp(1rem,5vw,6rem);min-width:0;max-width:100rem}header,footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}header{border-bottom:1px solid var(--ef-line);padding-bottom:1.5rem}h1{margin:0;font-size:clamp(2.2rem,6vw,6rem);letter-spacing:-.045em;line-height:1.1}h2{margin:.4em 0}section{margin:2.5rem 0}.spread{display:grid;gap:2rem;align-items:stretch}.poster{padding:clamp(1rem,3vw,3rem);border:1px solid var(--ef-line);display:flex;flex-direction:column;justify-content:space-between;min-height:22rem;position:relative;isolation:isolate;overflow:hidden}.poster:before{content:"";position:absolute;inset:0 0 0 60%;background:repeating-linear-gradient(-45deg,currentColor 0 1px,transparent 1px 6px);opacity:.075;z-index:-1}.poster strong{font-size:clamp(2.4rem,6vw,6rem);line-height:1.15}#strip{display:grid;grid-template-columns:repeat(6,1fr);height:3rem;border:1px solid var(--ef-line)}.tag{padding:.4em 1em;font-weight:700;align-self:flex-start}i{display:inline-block;width:1em;height:1em;vertical-align:middle;border:1px solid #888;margin-right:.6em}code{font-size:1rem}summary{cursor:pointer}footer{margin-top:1.5rem}.railname{letter-spacing:.06em;font-weight:800}button,select{cursor:pointer}@media(min-width:48rem){.spread{grid-template-columns:1.6fr minmax(18rem,1fr)}}@media print{.ef .ef-rail,footer,header button,select{display:none}.ef .ef-shell{display:block}.poster,#strip,i{print-color-adjust:exact}}
+</style>
+<body class="ef" data-theme="light"><div class="ef-shell">
+<nav class="ef-rail" aria-label="工作台"><b class="railname">EF / 02</b><a href="#palette" aria-current="location">色板</a><a href="#usage">用法</a><a href="#controls">组件</a></nav>
+<main><header><span class="ef-label">DESIGN STUDY　/　02.0</span><button type="button" id="theme" class="ef-btn" aria-pressed="false">暗色工作台</button></header>
+<section id="palette"><h1>色彩工作台</h1><p>切换方案，比较底色、文字和强调色。工作台亮暗与示例色板独立。</p>
+<label>方案　<select class="ef-field" id="pick"></select></label></section>
+<div class="spread">
+<article class="poster" id="poster"><div id="meta"></div><strong id="heading"></strong><span id="badge" class="tag">重点信息</span><div id="strip" aria-hidden="true"></div></article>
+<div class="ef-panel"><small class="ef-label">COLOR / HEX</small><table class="ef-table" aria-label="色值"><thead><tr><th>角色</th><th>色值</th></tr></thead><tbody id="values"></tbody></table><p id="ratio" aria-live="polite"></p></div></div>
+<section id="usage"><details open><summary><b>如何使用这组颜色</b></summary><p id="tip"></p><p>先在灰度下排好主次，再决定强调色的位置。图表另用线型和标记区分类别。</p></details></section>
+<footer id="controls"><button class="ef-btn" disabled>禁用示例</button><button class="ef-btn" id="reset">恢复纸白</button><button class="ef-btn" data-variant="action" id="show">检查配色</button></footer>
+<dialog id="dlg" class="ef-dialog" aria-labelledby="checktitle"><h2 id="checktitle">对比度检查</h2><p id="report"></p><form method="dialog"><button class="ef-btn" autofocus>关闭</button></form></dialog></main></div>
+<script>
+const themes={"纸白": {"surface": "#FFFFFF", "ink": "#191919", "accent": "#FFFA00", "on": "#191919", "label": "#6B5D00", "pressed": "#EEEA00"}, "烟黑": {"surface": "#141414", "ink": "#FAFAFA", "accent": "#FFFA00", "on": "#191919", "label": "#FFFA00", "pressed": "#EEEA00"}, "警示": {"surface": "#F2F2F2", "ink": "#191919", "accent": "#FFD135", "on": "#191919", "label": "#624600", "pressed": "#E8B622"}, "工程": {"surface": "#EFF3F5", "ink": "#192932", "accent": "#185476", "on": "#FFFFFF", "label": "#185476", "pressed": "#113F5A"}, "测绘": {"surface": "#112528", "ink": "#EDF9F8", "accent": "#55DAD1", "on": "#102525", "label": "#55DAD1", "pressed": "#3EBEB7"}, "制造": {"surface": "#FFF8F1", "ink": "#271E15", "accent": "#FFA347", "on": "#251A12", "label": "#924000", "pressed": "#F08C31"}, "活动": {"surface": "#20181A", "ink": "#FFF8F8", "accent": "#FF7373", "on": "#1C1214", "label": "#FF9797", "pressed": "#F45D62"}, "学术": {"surface": "#FFFFFF", "ink": "#19232E", "accent": "#355B64", "on": "#FFFFFF", "label": "#355B64", "pressed": "#24454D"}};
+const el=id=>document.getElementById(id),pick=el('pick'), keys=Object.keys(themes);
+keys.forEach(k=>pick.add(new Option(k,k)));
+const tips=['白底用于展示，黄只强调重点。','用于暗色操作，抬高面板比背景稍亮。','状态需配文字，避免整屏警示。','工程图表可用蓝色突出一条主曲线。','青色区分主题，真实地图标记另加轮廓。','适合设备信息，橙色不再同时承担警报。','红色主题的危险操作另加警告文字。','学术图表优先可读性，投影前检查灰度。'];
+function lum(h){return h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0)}
+function ratio(a,b){let x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(2)}
+function paint(){
+const p=themes[pick.value],n=pick.selectedIndex;
+Object.assign(el('poster').style,{backgroundColor:p.surface,color:p.ink});
+el('meta').textContent='0'+(n+1)+' / 08　'+(n<2?'主库配色':'衍生建议');el('meta').style.color=p.label;
+el('heading').textContent=pick.value;el('tip').textContent=tips[n];
+Object.assign(el('badge').style,{backgroundColor:p.accent,color:p.on});
+el('strip').innerHTML=Object.values(p).map(c=>'<span style="background:'+c+'"></span>').join('');
+el('values').innerHTML=Object.values(p).map((c,i)=>'<tr><td><i style="background:'+c+'"></i>'+['背景','正文','强调块','块上文字','强调字','按下'][i]+'</td><td><code>'+c+'</code></td></tr>').join('');
+el('ratio').textContent='正文对比度 '+ratio(p.ink,p.surface)+':1';
+el('report').textContent=pick.value+'　'+[['正文',p.ink,p.surface],['强调字',p.label,p.surface],['块上文字',p.on,p.accent],['按下文字',p.on,p.pressed]].map(([k,a,b])=>k+' '+ratio(a,b)+':1').join('　')}
+pick.onchange=paint;paint();
+el('theme').onclick=function(){const dark=document.body.dataset.theme!=='dark';document.body.dataset.theme=dark?'dark':'light';this.setAttribute('aria-pressed',String(dark))};
+el('reset').onclick=()=>{pick.selectedIndex=0;paint()};el('show').onclick=()=>el('dlg').showModal();
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('nav a').forEach(b=>b.removeAttribute('aria-current'));a.setAttribute('aria-current','location')})
+</script></body></html>

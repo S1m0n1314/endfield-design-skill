@@ -1,0 +1,91 @@
+{
+  "source": "前两组取自主库，其余及图表为衍生建议",
+  "themes": {
+    "纸白": {
+      "surface": "#FFFFFF",
+      "ink": "#191919",
+      "accent": "#FFFA00",
+      "on": "#191919",
+      "label": "#6B5D00",
+      "pressed": "#EEEA00"
+    },
+    "烟黑": {
+      "surface": "#141414",
+      "ink": "#FAFAFA",
+      "accent": "#FFFA00",
+      "on": "#191919",
+      "label": "#FFFA00",
+      "pressed": "#EEEA00"
+    },
+    "警示": {
+      "surface": "#F2F2F2",
+      "ink": "#191919",
+      "accent": "#FFD135",
+      "on": "#191919",
+      "label": "#624600",
+      "pressed": "#E8B622"
+    },
+    "工程": {
+      "surface": "#EFF3F5",
+      "ink": "#192932",
+      "accent": "#185476",
+      "on": "#FFFFFF",
+      "label": "#185476",
+      "pressed": "#113F5A"
+    },
+    "测绘": {
+      "surface": "#112528",
+      "ink": "#EDF9F8",
+      "accent": "#55DAD1",
+      "on": "#102525",
+      "label": "#55DAD1",
+      "pressed": "#3EBEB7"
+    },
+    "制造": {
+      "surface": "#FFF8F1",
+      "ink": "#271E15",
+      "accent": "#FFA347",
+      "on": "#251A12",
+      "label": "#924000",
+      "pressed": "#F08C31"
+    },
+    "活动": {
+      "surface": "#20181A",
+      "ink": "#FFF8F8",
+      "accent": "#FF7373",
+      "on": "#1C1214",
+      "label": "#FF9797",
+      "pressed": "#F45D62"
+    },
+    "学术": {
+      "surface": "#FFFFFF",
+      "ink": "#19232E",
+      "accent": "#355B64",
+      "on": "#FFFFFF",
+      "label": "#355B64",
+      "pressed": "#24454D"
+    }
+  },
+  "chartsOnWhite": {
+    "categorical": [
+      "#155A86",
+      "#A34412",
+      "#006C56",
+      "#764995"
+    ],
+    "sequential": [
+      "#F0F6F7",
+      "#B9D8DF",
+      "#73AABB",
+      "#346D89",
+      "#153C56"
+    ],
+    "diverging": [
+      "#874514",
+      "#DDAC77",
+      "#F4F3EF",
+      "#83B7C7",
+      "#185472"
+    ]
+  }
+}
